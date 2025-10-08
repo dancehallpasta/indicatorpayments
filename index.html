@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic Trend Detector Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #d32f2f;
+            font-size: 24px;
+        }
+        p {
+            color: #333;
+            font-size: 16px;
+        }
+        .input-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #1565c0;
+        }
+        .qr-code {
+            margin: 20px 0;
+        }
+        .qr-code img {
+            max-width: 200px;
+            height: auto;
+        }
+        .plain-text {
+            background-color: #000;
+            color: #ffeb3b;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: left;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin-top: 20px;
+        }
+        .instructions {
+            text-align: left;
+            margin-top: 20px;
+        }
+        .instructions ol {
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Automatic Trend Detector - Subscribe Now</h1>
+        <p>Your 24-hour free trial has ended. Subscribe for $3.99 USD/month.</p>
+        <div class="instructions">
+            <p><strong>To activate:</strong></p>
+            <ol>
+                <li>Send $3.99 USD in BTC to the wallet below (use standard Bitcoin blockchain network).</li>
+                <li>Email payment proof to the address below.</li>
+                <li>Receive your 4-digit activation code.</li>
+                <li>Enter the code in the TradingView indicator settings.</li>
+            </ol>
+        </div>
+        <div class="input-group">
+            <label for="btc-wallet">BTC Wallet Address</label>
+            <input type="text" id="btc-wallet" value="bc1q2k8m9jjud8shf5nktgm4lav549rpx0clnqfze7">
+            <button onclick="copyText('btc-wallet')">Copy BTC Address</button>
+        </div>
+        <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=bc1q2k8m9jjud8shf5nktgm4lav549rpx0clnqfze7" alt="BTC QR Code">
+        </div>
+        <div class="input-group">
+            <label for="email">Email for Payment Proof</label>
+            <input type="text" id="email" value="jhpeso2@gmail.com">
+            <button onclick="copyText('email')">Copy Email</button>
+        </div>
+        <div class="input-group">
+            <label>Plain Text for Manual Copy</label>
+            <div class="plain-text" id="plain-text">BTC: bc1q2k8m9jjud8shf5nktgm4lav549rpx0clnqfze7
+Email: jhpeso2@gmail.com</div>
+            <button onclick="copyText('plain-text')">Copy Plain Text</button>
+        </div>
+        <p><strong>About This Indicator:</strong> Monitor up to 5 pairs without switching charts. Uses 1h/4h timeframes, showing 'NO TREND' for ranging markets.</p>
+    </div>
+    <script>
+        function copyText(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.value || element.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard: ' + text);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy. Please select and copy manually.');
+            });
+        }
+    </script>
+</body>
+</html>
